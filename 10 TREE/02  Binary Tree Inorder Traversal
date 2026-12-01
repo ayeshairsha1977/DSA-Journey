@@ -15,8 +15,5 @@ class Solution(object):
         self.inorderTraversal(root.right)
         return self.res
     
-        """
-        :type root: Optional[TreeNode]
-        :rtype: List[int]
-        """
+      
         
