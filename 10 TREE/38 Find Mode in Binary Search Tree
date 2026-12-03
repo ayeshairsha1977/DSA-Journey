@@ -1,0 +1,30 @@
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution(object):
+    def findMode(self, root):
+        res=[]
+        freq={}
+        def dfs(root):
+            if root is None:
+                return
+            freq[root.val]=freq.get(root.val,0)+1
+            dfs(root.right)
+            dfs(root.left)
+        dfs(root)
+        if not freq:
+            return []
+        maxi=max(freq.values())
+        for key,value in freq.items():
+            if value==maxi:
+                res.append(key)
+        return res
+        
+        """
+        :type root: Optional[TreeNode]
+        :rtype: List[int]
+        """
+        
