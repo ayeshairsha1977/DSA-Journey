@@ -1,0 +1,41 @@
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution(object):
+    def sortedListToBST(self, head):
+        if head is None:
+            return None
+        def midele(head):
+            slow,fast=head,head
+            prev=None
+            while fast and fast.next:
+                prev=slow
+                slow=slow.next
+                fast=fast.next.next
+            return prev,slow
+        prev,mid=midele(head)
+        end=mid.next
+        if prev:
+            prev.next=None
+        else:
+            head=None
+        root=TreeNode(mid.val)
+        root.left=self.sortedListToBST(head)
+        root.right=self.sortedListToBST(end)
+        return root
+
+
+            
+        """
+        :type head: Optional[ListNode]
+        :rtype: Optional[TreeNode]
+        """
+        
