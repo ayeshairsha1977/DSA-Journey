@@ -6,18 +6,18 @@
 #         self.right = right
 class Solution(object):
     def kthSmallest(self, root, k):
-        arr=[]
+        self.count,self.answer=0,None
         def inorder(root):
-            if root is None:
-                return 
+            if root is None or self.answer is not None:
+                return
             inorder(root.left)
-            arr.append(root.val)
+            self.count+=1
+            if self.count==k:
+                self.answer=root.val
+                return
             inorder(root.right)
         inorder(root)
-        if k>len(arr):
-            return -1
-        return arr[k-1]
-
+        return self.answer
         """
         :type root: Optional[TreeNode]
         :type k: int
