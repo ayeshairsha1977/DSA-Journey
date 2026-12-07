@@ -1,0 +1,26 @@
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+from collections import deque
+class Solution(object):
+    def kthLargestLevelSum(self, root, k):
+        dq=deque([root])
+        track=[]
+        while dq:
+            level=0
+            for i in range(len(dq)):
+                node=dq.popleft()
+                level+=node.val
+                if node.left:
+                    dq.append(node.left)
+                if node.right:
+                    dq.append(node.right)
+            track.append(level)
+        track.sort(reverse=True)
+        if k>len(track):
+            return -1
+            
+        return track[k-1]
