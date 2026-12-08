@@ -1,0 +1,40 @@
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution(object):
+    def findTarget(self, root, k):
+        original=root
+        def search(root,key,curr):
+            if root is None:
+                return False
+            if root.val==key and root is not curr:
+                return True
+            if key<root.val:
+                return search(root.left,key,curr)
+            else:
+                return search(root.right,key,curr)
+        def find(root,k):
+            if root is None:
+                return False
+            if search(original,k-root.val,root):
+                return True
+            if find(root.left,k):
+                return True
+            if find(root.right,k):
+                return True
+            return False
+        return find(root,k)
+        
+            
+
+            
+
+        """
+        :type root: Optional[TreeNode]
+        :type k: int
+        :rtype: bool
+        """
+        
