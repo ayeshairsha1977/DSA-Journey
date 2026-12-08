@@ -6,27 +6,39 @@
 #         self.right = right
 class Solution(object):
     def findTarget(self, root, k):
-        original=root
-        def search(root,key,curr):
+        s=set()
+        def dfs(root,k):
             if root is None:
                 return False
-            if root.val==key and root is not curr:
+            if k-root.val in s:
                 return True
-            if key<root.val:
-                return search(root.left,key,curr)
-            else:
-                return search(root.right,key,curr)
-        def find(root,k):
-            if root is None:
-                return False
-            if search(original,k-root.val,root):
-                return True
-            if find(root.left,k):
-                return True
-            if find(root.right,k):
-                return True
-            return False
-        return find(root,k)
+            s.add(root.val)
+            return dfs(root.left,k) or dfs(root.right,k)
+        return dfs(root,k)
+
+
+
+    #     original=root
+    #     def search(root,key,curr):
+    #         if root is None:
+    #             return False
+    #         if root.val==key and root is not curr:
+    #             return True
+    #         if key<root.val:
+    #             return search(root.left,key,curr)
+    #         else:
+    #             return search(root.right,key,curr)
+    #     def find(root,k):
+    #         if root is None:
+    #             return False
+    #         if search(original,k-root.val,root):
+    #             return True
+    #         if find(root.left,k):
+    #             return True
+    #         if find(root.right,k):
+    #             return True
+    #         return False
+    #     return find(root,k)
         
             
 
