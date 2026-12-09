@@ -1,0 +1,53 @@
+class MinHeap:
+    def __init__(self):
+        self.heap = []
+
+    def insert(self, val):
+        # Your logic here
+        self.heap.append(val)
+        i=len(self.heap)-1
+        while i>0:
+            parent=(i-1)//2
+            if self.heap[parent] >self.heap[i]:
+                self.heap[parent],self.heap[i]=self.heap[i],self.heap[parent]
+                i=parent
+            else:
+                break
+
+
+    def get_min(self):
+        # Your logic here
+        if not self.heap:
+            return None
+        return self.heap[0]
+
+    def remove_min(self):
+        # Your logic here
+        if not self.heap:
+            return
+        minimum=self.heap[0]
+        self.heap[0]=self.heap[-1]
+        self.heap.pop()
+        i=0
+        while 2*i+1<len(self.heap):
+            left=(i*2)+1
+            right=(i*2)+2
+            smallest=left
+            if right<len(self.heap) and self.heap[right]<self.heap[smallest]:
+                smallest=right
+            if self.heap<=self.heap[smallest]:
+                break
+            self.heap[i],self.heap[smallest]=self.heap[smallest],self.heap[i]
+            i=smallest
+        
+
+
+heap = MinHeap()
+
+arr = [7, 2, 9, 1, 5]
+
+for num in arr:
+    heap.insert(num)
+
+print(heap.heap)
+print(heap.get_min())

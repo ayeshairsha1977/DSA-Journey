@@ -1,0 +1,33 @@
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution(object):
+    def getMinimumDifference(self, root):
+        def succesor(root):
+            if root.right is None:
+                return root.val
+            return succesor(root.right)
+        def pressdor(root):
+            if root.left is None:
+                return root.val
+            return pressdor(root.left)
+        self.m=float('inf')
+        def mini(root):
+            if root is None:
+                return 
+            if root.left:
+                self.m=min(root.val-succesor(root.left),self.m)
+            if root.right:
+                self.m=min(self.m,pressdor(root.right)-root.val)
+            mini(root.left)
+            mini(root.right)
+        mini(root)
+        return self.m
+        """
+        :type root: Optional[TreeNode]
+        :rtype: int
+        """   
+        
