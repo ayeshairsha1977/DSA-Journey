@@ -1,0 +1,32 @@
+import heapq
+class Solution(object):
+    def topKFrequent(self, nums, k):
+        m={}
+        for ele in nums:
+            m[ele]=m.get(ele,0)+1
+        heap=[]
+        for key,value in m.items():
+            heapq.heappush(heap,(value,key))
+            if len(heap)>k:
+                heapq.heappop(heap)
+        return [key for value,key in heap]
+        # m={}
+        # for ele in nums:
+        #     m[ele]=m.get(ele,0)+1
+        # heap=[]
+        # for key,value in m.items():
+        #     heap.append((-value,key))
+        # heapq.heapify(heap)
+        # res=[]
+        # for i in range(k):
+        #     res.append(heapq.heappop(heap)[1])
+        # return res
+
+
+        
+        """
+        :type nums: List[int]
+        :type k: int
+        :rtype: List[int]
+        """
+        
