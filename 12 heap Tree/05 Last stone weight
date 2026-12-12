@@ -1,0 +1,16 @@
+import heapq
+class Solution(object):
+    def lastStoneWeight(self, stones):
+        stones=[-i for i in stones]
+        heapq.heapify(stones)
+        while len(stones)>1:
+            largest=heapq.heappop(stones)
+            second=heapq.heappop(stones)
+            heapq.heappush(stones,largest-second)
+        return -1*stones[0]
+
+        """
+        :type stones: List[int]
+        :rtype: int
+        """
+        
