@@ -1,0 +1,30 @@
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+import heapq
+class Solution(object):
+    def mergeKLists(self, lists):
+        heap=[]
+        heapq.heapify(heap)
+        for l in  lists:
+            temp=l
+            while temp:
+                heapq.heappush(heap,temp.val)
+                temp=temp.next
+        if len(heap)==0:
+            return None
+        l=ListNode(heapq.heappop(heap))
+        head=l
+        while len(heap)!=0:
+            temp=ListNode(heapq.heappop(heap))
+            l.next=temp
+            l=temp
+        return head
+        
+        """
+        :type lists: List[Optional[ListNode]]
+        :rtype: Optional[ListNode]
+        """
+        
