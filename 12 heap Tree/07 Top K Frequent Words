@@ -1,0 +1,21 @@
+import heapq
+class Solution(object):
+    def topKFrequent(self, words, k):
+        d={}
+        res=[]
+        for word in words:
+            d[word]=d.get(word,0)+1
+        heap=[]
+        res
+        for key,value in d.items():
+            heapq.heappush(heap,(-value,key))
+        for _ in range(k):
+            value,key=heapq.heappop(heap)
+            res.append(key)
+        return res
+        """
+        :type words: List[str]
+        :type k: int
+        :rtype: List[str]
+        """
+        
