@@ -1,0 +1,49 @@
+class Heap:
+    def __init__(self):
+        self.heap=[]
+    def heapins(self,val):
+        self.heap.append(val)
+        i=len(self.heap)-1
+        while i>0:
+            parent=(i-1)//2
+            if self.heap[parent]>self.heap[i]:
+                self.heap[parent],self.heap[i]=self.heap[i],self.heap[parent]
+                i=parent
+            else:
+                break
+    def heapdel(self):
+        if len(self.heap)==0:
+            return
+        mini=self.heap[0]
+        self.heap[0]=self.heap[-1]
+        self.heap.pop()
+        i=0
+        while 2*i+1<len(self.heap):
+            left=2*i+1
+            right=2*i+2
+            smallest=left
+            if right<len(self.heap) and  self.heap[right]<self.heap[smallest]:
+                smallest=right
+            if self.heap[i]<=self.heap[smallest]:
+                break
+            self.heap[i],self.heap[smallest]=self.heap[smallest],self.heap[i]
+            i=smallest
+        return mini
+
+
+class Solution(object):
+    def sortArray(self, nums):
+        res=[]
+        heap=Heap()
+        for num in nums:
+            heap.heapins(num)
+        while len(heap.heap)!=0:
+            res.append(heap.heapdel())
+        return res
+        
+
+        """
+        :type nums: List[int]
+        :rtype: List[int]
+        """
+        
