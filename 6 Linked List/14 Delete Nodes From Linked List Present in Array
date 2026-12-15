@@ -24,9 +24,5 @@ class Solution(object):
                 prev=temp
                 temp=temp.next
         return head
-        """
-        :type nums: List[int]
-        :type head: Optional[ListNode]
-        :rtype: Optional[ListNode]
-        """
+        
         
