@@ -35,7 +35,7 @@ class MinHeap:
             smallest=left
             if right<len(self.heap) and self.heap[right]<self.heap[smallest]:
                 smallest=right
-            if self.heap<=self.heap[smallest]:
+            if self.heap[i]<=self.heap[smallest]:
                 break
             self.heap[i],self.heap[smallest]=self.heap[smallest],self.heap[i]
             i=smallest
