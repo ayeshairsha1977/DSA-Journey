@@ -1,0 +1,38 @@
+import heapq
+from collections import deque
+class Solution(object):
+    def leastInterval(self, tasks, n):
+        d={}
+        count=0
+        for num in tasks:
+            d[num]=d.get(num,0)+1
+        heap=[]
+        for key,value in d.items():
+            heapq.heappush(heap,(-value,key))
+        q=deque()
+        count=0
+        while q or heap:
+            count+=1
+            if q and q[0][1]==count:
+                freq,count,task=q.popleft()
+                heapq.heappush(heap,(freq,task))
+            if heap:
+                freq,task=heapq.heappop(heap)
+                freq+=1
+                if freq<0:
+                    q.append((freq,count+n+1,task))
+        return count
+
+
+        
+            
+
+        
+        
+        
+        """
+        :type tasks: List[str]
+        :type n: int
+        :rtype: int
+        """
+        
