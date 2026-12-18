@@ -1,0 +1,56 @@
+# undirected Graph
+V = 4
+edges = [
+    [0, 1],
+    [0, 2],
+    [1, 2],
+    [2, 3]
+]
+graph=[[0]*V for _ in range(V)]
+
+for u,v in edges:
+    graph[u][v]=1
+    graph[v][u]=1
+print(f"Undirected Graph:{graph}")
+
+
+
+# Directed Graph
+V = 4
+edges = [
+    [0, 1],
+    [0, 2],
+    [2, 1],
+    [3, 2]
+]
+graph=[[0]*V for _ in range(V)]
+for u,v in edges:
+    graph[u][v]=1
+print(f"Directed Graph:{graph}")
+
+# Weighted undirected graph
+V = 3
+edges = [
+    [0, 1, 5],
+    [1, 2, 10],
+    [0, 2, 15]
+]
+graph=[[0]*V for _ in range(V)]
+
+for u,v,w in edges:
+    graph[u][v]=w
+    graph[v][u]=w
+print(f"Undirected Graph:{graph}")
+
+# Edge existence
+matrix = [
+    [0, 1, 1],
+    [1, 0, 0],
+    [1, 0, 0]
+]
+def has_edge(matrix, u, v):
+    if matrix[u][v]==1:
+        return True
+    return False
+print(has_edge(matrix, 0, 1)) # True
+print(has_edge(matrix, 1, 2)) # False
