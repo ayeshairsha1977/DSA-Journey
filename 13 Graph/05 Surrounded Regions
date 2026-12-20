@@ -1,0 +1,39 @@
+from collections import deque
+class Solution(object):
+    def bfs(self,grid,row,col,seen,n,m):
+        q=deque()
+        seen[row][col]=True
+        q.append((row,col))
+        direction=[(0,1),(0,-1),(1,0),(-1,0)]
+        while q:
+            row,col=q.popleft()
+            for dr,dc in direction:
+                nrow=row+dr
+                ncol=col+dc
+                if nrow>=0 and nrow<n and ncol<m and ncol>=0 and grid[nrow][ncol]=='O' and not seen[nrow][ncol]:
+                    seen[nrow][ncol]=True
+                    q.append((nrow,ncol))
+        return
+                    
+
+    def solve(self, board):
+        n,m=len(board),len(board[0])
+        seen=[[False]*m for _ in range(n)]
+        for row in range(n):
+            for col in range(m):
+                if(board[row][col]=='X'):
+                    seen[row][col]=True
+                if (row==0 or row==n-1 or col==0 or col==m-1) and board[row][col]=='O':
+                    self.bfs(board,row,col,seen,n,m)
+        for row in range(n):
+            for col in range(m):
+                if seen[row][col]==False:
+                    board[row][col]='X'
+        
+                    
+                    
+        """
+        :type board: List[List[str]]
+        :rtype: None Do not return anything, modify board in-place instead.
+        """
+        
