@@ -1,0 +1,35 @@
+from collections import deque
+class Solution(object):
+    def bfs(self,grid,vis,row,col,n,m):
+        q=deque()
+        q.append((row,col))
+        vis[row][col]=True
+        direction=[(0,1),(0,-1),(1,0),(-1,0)]
+        while q:
+            row,col=q.popleft()
+            # traverse neighbour
+            for i,j in direction:
+                nrow=row+i
+                ncol=col+j
+                if nrow<n and nrow>=0 and ncol<m and ncol>=0 and grid[nrow][ncol]=="1" and not vis[nrow][ncol]:
+                    q.append((nrow,ncol))
+                    vis[nrow][ncol]=True
+        return 
+
+            
+
+    def numIslands(self, grid):
+        n,m=len(grid),len(grid[0])
+        vis=[[False]*m for _ in range(n)]
+        count=0
+        for row in range(n):
+            for col in range(m):
+                if grid[row][col]=="1" and not vis[row][col] :
+                    self.bfs(grid,vis,row,col,n,m)
+                    count+=1
+        return count
+        """
+        :type grid: List[List[str]]
+        :rtype: int
+        """
+        
