@@ -1,0 +1,32 @@
+from collections import deque
+class Solution(object):
+    def floodfillit(self,image,sr,sc,color,n,m,val,seen):
+        q=deque()
+        q.append((sr,sc))
+        seen[sr][sc]=True
+        direction=[(0,1),(0,-1),(1,0),(-1,0)]
+        while q:
+            row,col=q.popleft()
+            image[row][col]=color
+            for r,c in direction:
+                nrow=row+r
+                ncol=col+c
+                if nrow<n and nrow>=0 and ncol<m and ncol>=0 and not seen[nrow][ncol] and  image[nrow][ncol]==val:
+                    q.append((nrow,ncol))
+                    seen[nrow][ncol]=True
+                
+
+    def floodFill(self, image, sr, sc, color):
+        n,m=len(image),len(image[0])
+        seen=[[False]*m for _ in range(n)]
+        val=image[sr][sc]
+        self.floodfillit(image,sr,sc,color,n,m,val,seen)
+        return image
+        """
+        :type image: List[List[int]]
+        :type sr: int
+        :type sc: int
+        :type color: int
+        :rtype: List[List[int]]
+        """
+        
