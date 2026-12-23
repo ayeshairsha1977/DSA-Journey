@@ -1,0 +1,28 @@
+"""
+# Definition for a Node.
+class Node(object):
+    def __init__(self, val = 0, neighbors = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+
+class Solution(object):
+    def clone(self,vis,node):
+        if node is None:
+            return None
+        if node in vis:
+            return vis[node]
+        cnode=Node(node.val)
+        vis[node]=cnode
+        for nei in node.neighbors:
+            cnode.neighbors.append(self.clone(vis,nei))
+        return cnode
+    def cloneGraph(self, node):
+        visited={}
+        return self.clone(visited,node)
+        
+        """
+        :type node: Node
+        :rtype: Node
+        """
+        
