@@ -1,0 +1,36 @@
+class Solution(object):
+    def dfs(self,adj,seen,start):
+        if seen[start]:
+            return 
+        seen[start]=True
+        for i in adj[start]:
+            if not seen[i]:
+                self.dfs(adj,seen,i)
+        
+    def findCircleNum(self, isConnected):
+        n=len(isConnected[0])
+        adj={i:[] for i in range(n)}
+        for i in range(len(isConnected)):
+            for j in range(len(isConnected[i])):
+                if i==j:
+                    continue
+                if isConnected[i][j]==1:
+                    adj[i].append(j)
+
+        seen=[False]*n
+        count=0
+        for i in range(len(seen)):
+            if seen[i]:
+                continue
+            self.dfs(adj,seen,i)
+            count+=1
+        return count
+
+
+
+
+        """
+        :type isConnected: List[List[int]]
+        :rtype: int
+        """
+        
