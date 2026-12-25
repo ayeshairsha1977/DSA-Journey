@@ -1,0 +1,33 @@
+from collections import deque
+class Solution(object):
+    def orangesRotting(self, grid):
+        q=deque()
+        n=len(grid)
+        m=len(grid[0])
+        fresh=0
+        count=0
+        for i in range(n):
+            for j in range(m):
+                if grid[i][j]==2:
+                    q.append((i,j))
+                elif grid[i][j]==1:
+                    fresh+=1
+        direction=[(0,1),(1,0),(0,-1),(-1,0)]
+        while q and fresh>0:
+            size=len(q)
+            for _ in range(size):
+                row,col=q.popleft()
+                for i,j in direction:
+                    irow=row+i
+                    jcol=col+j
+                    if irow>=0 and irow<n and jcol>=0 and jcol<m and grid[irow][jcol]==1 :
+                        fresh-=1
+                        grid[irow][jcol]=2
+                        q.append((irow,jcol))
+            count+=1
+        return count if fresh==0 else -1
+        """
+        :type grid: List[List[int]]
+        :rtype: int
+        """
+        
