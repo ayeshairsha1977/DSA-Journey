@@ -1,28 +1,29 @@
+from collections import deque
 class Solution(object):
-    def dfs(self,adj,seen,start):
-        if seen[start]:
-            return 
+    def dfs(self,isConnected,seen,start):
         seen[start]=True
-        for i in adj[start]:
-            if not seen[i]:
-                self.dfs(adj,seen,i)
+        for i in range(len(isConnected[start])):
+            if isConnected[start][i]==1 and not seen[i]:
+                self.dfs(isConnected,seen,i)
         
+    def bfs(self,isConnected,seen,start):
+        q=deque()
+        seen[start]=True
+        q.append(start)
+        while q:
+            node=q.popleft()
+            for i in range(len(isConnected[node])):
+                if isConnected[node][i]==1 and not seen[i]:
+                    seen[i]=True
+                    q.append(i)
     def findCircleNum(self, isConnected):
         n=len(isConnected[0])
-        adj={i:[] for i in range(n)}
-        for i in range(len(isConnected)):
-            for j in range(len(isConnected[i])):
-                if i==j:
-                    continue
-                if isConnected[i][j]==1:
-                    adj[i].append(j)
-
         seen=[False]*n
         count=0
         for i in range(len(seen)):
             if seen[i]:
                 continue
-            self.dfs(adj,seen,i)
+            self.bfs(isConnected,seen,i)
             count+=1
         return count
 
