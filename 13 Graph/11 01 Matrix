@@ -1,0 +1,30 @@
+from collections import deque
+class Solution(object):
+    
+    def updateMatrix(self, mat):
+        n=len(mat)
+        m=len(mat[0])
+        direction=[(0,1),(0,-1),(1,0),(-1,0)]
+        res=[[-1]*m for _ in range(n)]
+        q=deque()
+        for i in range(len(mat)):
+            for j in range(len(mat[i])):
+                if mat[i][j]==0:
+                    q.append((i,j))
+                    res[i][j]=0
+        while q:
+            row,col=q.popleft()
+            for r,c in direction:
+                crow=row+r
+                ccol=col+c
+                if crow<n and crow>=0 and ccol>=0 and ccol<m and res[crow][ccol]==-1:
+                    res[crow][ccol]=res[row][col]+1
+                    q.append((crow,ccol))
+            
+        return res
+                    
+        """
+        :type mat: List[List[int]]
+        :rtype: List[List[int]]
+        """
+        
