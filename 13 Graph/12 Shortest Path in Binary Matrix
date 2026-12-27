@@ -1,0 +1,41 @@
+from collections import deque
+class Solution(object):
+    def bfs(self,grid,n):
+        seen=[[False]*n for _ in range(n)]
+        q=deque()
+        q.append((0,0))
+        seen[0][0]=True
+        direction=[(0,1),(0,-1),(1,0),(-1,0),(1,-1),(-1,-1),(1,1),(-1,1)]
+        maxi=float('-inf')
+        move=1
+        while q:
+            length=len(q)
+            row,col=q.popleft()
+            for _ in range(length):
+                
+                for r,c in direction:
+                    nrow=row+r
+                    ncol=col+c
+                    if nrow<n and ncol<n and nrow>=0 and ncol>=0 and grid[nrow][ncol]==0 and not seen[nrow][ncol]:
+                        if nrow==n-1 and ncol==1:
+                            maxi=max(maxi,move)
+                        q.append((nrow,ncol))
+                        seen[nrow][ncol]=True
+                
+            move+=1
+                
+        return maxi
+                    
+                    
+
+    def shortestPathBinaryMatrix(self, grid):
+        n=len(grid)
+        if n>0 and (grid[0][0]==1 or grid[n-1][n-1]==1):
+            return -1
+        return self.bfs(grid,n)
+
+        """
+        :type grid: List[List[int]]
+        :rtype: int
+        """
+        
