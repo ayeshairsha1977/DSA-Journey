@@ -34,8 +34,4 @@ class Solution(object):
             return -1
         return self.bfs(grid,n)
 
-        """
-        :type grid: List[List[int]]
-        :rtype: int
-        """
         
