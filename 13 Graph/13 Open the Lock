@@ -1,0 +1,28 @@
+from collections import deque
+class Solution(object):
+    def openLock(self, deadends, target):
+        q=deque()
+        if "0000" in deadends:
+            return -1
+        q.append(("0000",0))
+        deadends=set(deadends)
+        visited={"0000"}
+        while q:
+            node,count=q.popleft()
+            if node==target:
+                return count
+            for i in range(4):
+                for move in [-1,1]:
+                    how=str((move+int(node[i]))%10)
+                    new_node=node[:i]+how+node[i+1:]
+
+                    if new_node not in deadends and new_node not in visited:
+                        visited.add(new_node)
+                        q.append((new_node,count+1))
+        return -1
+        """
+        :type deadends: List[str]
+        :type target: str
+        :rtype: int
+        """
+        
